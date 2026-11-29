@@ -14,6 +14,8 @@ public:
     std::uint32_t CreateAppointment(const Car &car, std::string date_time);
     InspectionAppointment* FindAppointment(std::uint32_t id);
     void PrintAppointments() const;
+    std::vector<std::uint32_t> FindAppointmentByGovNumber(const std::string& number_plate) const;
+    void SortByDate();
 };
 
 

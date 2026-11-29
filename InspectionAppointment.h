@@ -29,6 +29,8 @@ public:
     void PrintDocument() const;
     std::uint32_t GetID() const;
     void PrintSummary() const;
+    std::string GetGovNumber() const;
+    std::string GetDateTime() const;
 
 };
 

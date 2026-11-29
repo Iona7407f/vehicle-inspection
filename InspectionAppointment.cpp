@@ -138,8 +138,18 @@ std::uint32_t InspectionAppointment::GetID() const
 
 void InspectionAppointment::PrintSummary() const
 {
-    std::cout << "----Summary Information----" << std::endl;
-    std::cout << "ID appointment: " << ID_registration << std::endl;
-    std::cout << "Registration number: " << vehicle.GetGovNumber() << std::endl;
-    std::cout << "Date and time" << date_time << std::endl;
+    std::cout << "\n----Appointments information----" << std::endl;
+    std::cout << "ID appointment:  " << ID_registration << std::endl;
+    std::cout << "Registration number:  " << vehicle.GetGovNumber() << std::endl;
+    std::cout << "Appointment time:  " << date_time << std::endl;
+}
+
+std::string InspectionAppointment::GetGovNumber() const
+{
+    return vehicle.GetGovNumber();
+}
+
+std::string InspectionAppointment::GetDateTime() const
+{
+    return date_time;
 }

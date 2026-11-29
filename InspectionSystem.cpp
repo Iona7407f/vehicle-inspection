@@ -34,3 +34,31 @@ void InspectionSystem::PrintAppointments() const
         }
     }
 }
+
+std::vector<std::uint32_t> InspectionSystem::FindAppointmentByGovNumber(const std::string& number_plate) const
+{
+    std::vector<std::uint32_t> numbers;
+    for (std::size_t i = 0; i < appointments.size(); ++i)
+    {
+        if (appointments[i].GetGovNumber() == number_plate)
+        {
+            numbers.push_back(appointments[i].GetID());
+        }
+    }
+    return numbers;
+}
+
+void InspectionSystem::SortByDate()
+{
+    for (std::size_t i = 1; i < appointments.size(); ++i)
+    {
+        InspectionAppointment key = appointments[i];
+        std::size_t j = i;
+        while (j > 0 && appointments[j - 1].GetDateTime() > key.GetDateTime())
+        {
+            appointments[j] = appointments[j - 1];
+            --j;
+        }
+        appointments[j] = key;
+    }
+}
