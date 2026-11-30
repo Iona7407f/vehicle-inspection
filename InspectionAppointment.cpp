@@ -153,3 +153,27 @@ std::string InspectionAppointment::GetDateTime() const
 {
     return date_time;
 }
+
+void InspectionAppointment::PrintInspectionItems() const
+{
+    for (std::size_t i = 0; i < inspection_items.size(); i++)
+    {
+        std::cout << i << ". ";
+        std::cout << inspection_items[i].GetItemName() << " - ";
+        if (inspection_items[i].GetStatus() == TechInspectionStatus::unchecked)
+        {
+            std::cout << "Unchecked" << std::endl;
+        }else if (inspection_items[i].GetStatus() == TechInspectionStatus::passed)
+        {
+            std::cout << "Passed" << std::endl;
+        }else
+        {
+            std::cout << "Failed" << std::endl;
+        }
+    }
+}
+
+AppointmentStatus InspectionAppointment::GetStage() const
+{
+    return appointment_stage;
+}

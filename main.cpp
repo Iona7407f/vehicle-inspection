@@ -13,6 +13,7 @@ int main()
         std::cout << "2. Show appointments" << std::endl;
         std::cout << "3. Find by registration number" << std::endl;
         std::cout << "4. Sort by date" << std::endl;
+        std::cout << "5. Accept vehicle" << std::endl;
         std::cout << "0. Exit" << std::endl;
         std::cout << "Choose number" << std::endl;
         std::cin >> choice;
@@ -61,6 +62,139 @@ int main()
                     break;
                 }
             case 4: inspectionSystem.SortByDate(); inspectionSystem.PrintAppointments(); break;
+            case 5:
+            {
+                std::uint32_t id_appointment;
+                std::cout << "Enter appointment id : ";
+                std::cin >> id_appointment;
+                InspectionAppointment* appointment = inspectionSystem.FindAppointment(id_appointment);
+                if (appointment == nullptr)
+                {
+                    std::cout << "Appointment not found" << std::endl;
+                }else
+                {
+                    int option = -1;
+                    while (option != 0)
+                    {
+                        std::cout << "1. Accept vehicle" << std::endl;
+                        std::cout << "2. Start/continue inspection" << std::endl;
+                        std::cout << "3. Complete inspection" << std::endl;
+                        std::cout << "4. Issue Document" << std::endl;
+                        std::cout << "5. Cancel appointment" << std::endl;
+                        std::cout << "0. Back" << std::endl;
+                        std::cout << "Choose number" << std::endl;
+                        std::cin >> option;
+                        switch (option)
+                        {
+                        case 1:
+                            {
+                                if (appointment->AcceptVehicle() == true)
+                                {
+                                    std::cout << "Vehicle accepted" << std ::endl;
+                                }else
+                                {
+                                    std::cout << "Cannot accept vehicle at the current stage" << std::endl;
+                                }
+                                break;
+                            }
+                        case 2:
+                            {
+                                if (appointment->GetStage() == AppointmentStatus::accepted)
+                                {
+                                    appointment->StartInspection();
+                                }
+                                if (appointment->GetStage() == AppointmentStatus::processing)
+                                {
+                                    int item_index = 0;
+                                    while (item_index != -1)
+                                    {
+                                        appointment->PrintInspectionItems();
+                                        int result;
+                                        std::cout << "Enter item index (-1 = Back): ";
+                                        std::cin >> item_index;
+                                        if (item_index == -1){ break; }
+                                        else if (item_index < 0) {std::cout << "Invalid item index" << std::endl; continue; }
+                                        std::cout << "Enter inspection result (1 = Passed, 0 = Failed): "<< std::endl;
+                                        std::cin >> result;
+                                        if (result != 1 && result != 0)
+                                        {
+                                            std::cout << "Invalid result. Enter 0 or 1." << std::endl;
+                                        }else
+                                        {
+                                            if (appointment->RecordItemResult(item_index, result == 1))
+                                            {
+                                                std::cout << "Result recorded"<< std::endl;
+                                            }else
+                                            {
+                                                std::cout << "Invalid item index" << std::endl;
+                                            }
+                                        }
+                                    }
+                                }else
+                                {
+                                    std::cout<< "Inspection isn't available at the current stage"<< std::endl;
+                                }
+                                break;
+                            }
+                        case 3:
+                            {
+                                if (appointment->CompleteInspection() == true)
+                                {
+                                    std::cout << "Inspection completed" << std::endl;
+                                }else
+                                {
+                                    std::cout << "You need to finish all stages" << std::endl;
+                                }
+                                break;
+                            }
+                        case 4:
+                            {
+                                if (appointment->IssueDocument() == true)
+                                {
+                                    appointment->PrintDocument();
+                                }else
+                                {
+                                    std::cout << "Cannot issue document. Complete the inspection first or check whether it was already issued."<<std::endl;
+                                }
+                                break;
+                            }
+                        case 5:
+                            {
+                                if (appointment->CancelAppointment() == true)
+                                {
+                                    std::cout << "Appointment cancelled" << std::endl;
+                                }
+                                break;
+                            }
+                        case 0: break;
+                        default: std::cout << "Invalid choice\n"; break;
+                        }
+                    }
+                }
+                break;
+            }
+            case 6:
+            {
+                std::uint32_t id_appointment;
+                std::cout << "Enter appointment id : ";
+                std::cin >> id_appointment;
+                InspectionAppointment* appointment = inspectionSystem.FindAppointment(id_appointment);
+                if (appointment == nullptr)
+                {
+                    std::cout << "Appointment not found" << std::endl;
+                }else
+                {
+                    if (appointment->StartInspection() == true)
+                    {
+                        std::cout << "Inspection started" << std::endl;
+                    }else
+                    {
+                        std::cout << "Cannot start inspection at the current stage" << std::endl;
+                    }
+                }
+                break;
+            }
+            case 7:
             case 0: std::cout << "Goodbye"; break;
             default: std::cout << "Invalid choice\n"; break;
         }

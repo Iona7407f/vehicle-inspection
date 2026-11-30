@@ -31,6 +31,8 @@ public:
     void PrintSummary() const;
     std::string GetGovNumber() const;
     std::string GetDateTime() const;
+    void PrintInspectionItems() const;
+    AppointmentStatus GetStage() const;
 
 };
 
