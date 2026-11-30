@@ -2,6 +2,7 @@
 #include "InspectionItem.h"
 #include "Car.h"
 #include <iostream>
+#include <ostream>
 
 InspectionAppointment::InspectionAppointment(uint32_t ID_registration, Car vehicle, std::string date_time)
     :ID_registration(ID_registration),vehicle(vehicle),date_time(date_time), appointment_stage(AppointmentStatus::booked)
@@ -176,4 +177,22 @@ void InspectionAppointment::PrintInspectionItems() const
 AppointmentStatus InspectionAppointment::GetStage() const
 {
     return appointment_stage;
+}
+
+void InspectionAppointment::Save(std::ostream& output) const
+{
+    output << ID_registration << '\n';
+    output << vehicle.GetMark() << '\n';
+    output << vehicle.GetModel() << '\n';
+    output << vehicle.GetGovNumber() << '\n';
+    output << date_time << '\n';
+
+    output << static_cast<int>(appointment_stage) << '\n';
+    output << static_cast<int>(inspection_decision) << '\n';
+    output << inspection_items.size() << '\n';
+    for (std::size_t i = 0; i < inspection_items.size(); i++)
+    {
+        output << inspection_items[i].GetItemName() << '\n';
+        output << static_cast<int> (inspection_items[i].GetStatus()) << '\n';
+    }
 }

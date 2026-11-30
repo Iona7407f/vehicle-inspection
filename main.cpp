@@ -14,6 +14,7 @@ int main()
         std::cout << "3. Find by registration number" << std::endl;
         std::cout << "4. Sort by date" << std::endl;
         std::cout << "5. Accept vehicle" << std::endl;
+        std::cout << "6. Save data" << std::endl;
         std::cout << "0. Exit" << std::endl;
         std::cout << "Choose number" << std::endl;
         std::cin >> choice;
@@ -175,26 +176,15 @@ int main()
             }
             case 6:
             {
-                std::uint32_t id_appointment;
-                std::cout << "Enter appointment id : ";
-                std::cin >> id_appointment;
-                InspectionAppointment* appointment = inspectionSystem.FindAppointment(id_appointment);
-                if (appointment == nullptr)
+                if (inspectionSystem.SaveToFile("appointmentments.txt") == true)
                 {
-                    std::cout << "Appointment not found" << std::endl;
+                    std::cout << "Data succesfully saved" << std::endl;
                 }else
                 {
-                    if (appointment->StartInspection() == true)
-                    {
-                        std::cout << "Inspection started" << std::endl;
-                    }else
-                    {
-                        std::cout << "Cannot start inspection at the current stage" << std::endl;
-                    }
+                    std::cout << "Failed to save data" << std::endl;
                 }
                 break;
             }
-            case 7:
             case 0: std::cout << "Goodbye"; break;
             default: std::cout << "Invalid choice\n"; break;
         }

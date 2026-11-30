@@ -5,6 +5,7 @@
 #include "Car.h"
 #include <string>
 #include <vector>
+#include <ostream>
 
 enum class AppointmentStatus {booked, accepted, cancelled, processing, completed, document_issued };
 
@@ -33,7 +34,7 @@ public:
     std::string GetDateTime() const;
     void PrintInspectionItems() const;
     AppointmentStatus GetStage() const;
-
+    void Save(std::ostream& output) const;
 };
 
 

@@ -1,5 +1,6 @@
 #include "InspectionSystem.h"
 #include "InspectionAppointment.h"
+#include <fstream>
 
 std::uint32_t InspectionSystem::CreateAppointment(const Car &car, std::string date_time)
 {
@@ -61,4 +62,20 @@ void InspectionSystem::SortByDate()
         }
         appointments[j] = key;
     }
+}
+
+bool InspectionSystem::SaveToFile(const std::string& path) const
+{
+    std::ofstream output(path);
+    if (!output)
+    {
+        return false;
+    }
+    output << appointments.size() << '\n';
+    for (std::size_t i = 0; i < appointments.size(); ++i)
+    {
+        appointments[i].Save(output);
+    }
+    output.close();
+    return !output.fail();
 }

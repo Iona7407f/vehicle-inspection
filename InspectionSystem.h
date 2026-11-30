@@ -4,6 +4,7 @@
 #include <vector>
 #include <cstdint>
 #include "InspectionAppointment.h"
+#include <fstream>
 
 class InspectionSystem
 {
@@ -16,6 +17,7 @@ public:
     void PrintAppointments() const;
     std::vector<std::uint32_t> FindAppointmentByGovNumber(const std::string& number_plate) const;
     void SortByDate();
+    bool SaveToFile(const std::string&) const;
 };
 
 
