@@ -7,6 +7,7 @@
 #include <vector>
 #include <ostream>
 
+
 enum class AppointmentStatus {booked, accepted, cancelled, processing, completed, document_issued };
 
 enum class InspectionDecision {pending, approved, rejected};
@@ -35,6 +36,7 @@ public:
     void PrintInspectionItems() const;
     AppointmentStatus GetStage() const;
     void Save(std::ostream& output) const;
+    static bool Load (std::istream& input, InspectionAppointment& appointment);
 };
 
 

@@ -1,10 +1,18 @@
 #include <iostream>
-#include "InspectionSystem.h"
-#include "Car.h"
+#include "../include/InspectionSystem.h"
+#include "../include/Car.h"
+#include <limits>
 
 int main()
 {
     InspectionSystem inspectionSystem;
+    if (inspectionSystem.LoadFromFile("appointments.txt") == true)
+    {
+        std::cout << "Data loaded" << std::endl;
+    }else
+    {
+        std::cout << "Couldn't load data. Starting with an empty list" << std::endl;
+    }
     int choice = -1;
     std::cout << "----MENU----" << std::endl;
     while (choice != 0)
@@ -18,6 +26,13 @@ int main()
         std::cout << "0. Exit" << std::endl;
         std::cout << "Choose number" << std::endl;
         std::cin >> choice;
+        if (!std::cin)
+        {
+            std::cin.clear();
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            std::cout  << "Invalid input. Enter a menu number."<< std::endl;
+            continue;
+        }
         switch (choice)
         {
             case 1:
@@ -34,6 +49,11 @@ int main()
                     std::getline(std::cin >> std::ws, gov_number);
                     std::cout << "Enter appointment date and time (YYYY-MM-DD HH:MM): ";
                     std::getline(std::cin >> std::ws, datetime);
+                    if (!inspectionSystem.CheckDateTime(datetime))
+                    {
+                        std::cout << "Invalid date or time. Use format YYYY-MM-DD HH:MM." << std::endl;
+                        break;
+                    }
                     Car car(mark, model, gov_number);
                     std::uint32_t appointment_id = inspectionSystem.CreateAppointment(car, datetime);
                     std::cout << appointment_id << std::endl;
@@ -68,6 +88,13 @@ int main()
                 std::uint32_t id_appointment;
                 std::cout << "Enter appointment id : ";
                 std::cin >> id_appointment;
+                if (!std::cin)
+                {
+                    std::cin.clear();
+                    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+                    std::cout  << "Invalid input. Enter a numeric appointment ID."<< std::endl;
+                    break;
+                }
                 InspectionAppointment* appointment = inspectionSystem.FindAppointment(id_appointment);
                 if (appointment == nullptr)
                 {
@@ -85,6 +112,13 @@ int main()
                         std::cout << "0. Back" << std::endl;
                         std::cout << "Choose number" << std::endl;
                         std::cin >> option;
+                        if (!std::cin)
+                        {
+                            std::cin.clear();
+                            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+                            std::cout  << "Invalid input. Enter a menu number."<< std::endl;
+                            continue;
+                        }
                         switch (option)
                         {
                         case 1:
@@ -113,10 +147,24 @@ int main()
                                         int result;
                                         std::cout << "Enter item index (-1 = Back): ";
                                         std::cin >> item_index;
+                                        if (!std::cin)
+                                        {
+                                            std::cin.clear();
+                                            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+                                            std::cout  << "Invalid input. Enter an item index."<< std::endl;
+                                            continue;
+                                        }
                                         if (item_index == -1){ break; }
                                         else if (item_index < 0) {std::cout << "Invalid item index" << std::endl; continue; }
                                         std::cout << "Enter inspection result (1 = Passed, 0 = Failed): "<< std::endl;
                                         std::cin >> result;
+                                        if (!std::cin)
+                                        {
+                                            std::cin.clear();
+                                            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+                                            std::cout  << "Invalid input. Enter 0 or 1."<< std::endl;
+                                            continue;
+                                        }
                                         if (result != 1 && result != 0)
                                         {
                                             std::cout << "Invalid result. Enter 0 or 1." << std::endl;
@@ -176,7 +224,7 @@ int main()
             }
             case 6:
             {
-                if (inspectionSystem.SaveToFile("appointmentments.txt") == true)
+                if (inspectionSystem.SaveToFile("appointments.txt") == true)
                 {
                     std::cout << "Data succesfully saved" << std::endl;
                 }else

@@ -1,6 +1,6 @@
-#include "InspectionAppointment.h"
-#include "InspectionItem.h"
-#include "Car.h"
+#include "../include/InspectionAppointment.h"
+#include "../include/InspectionItem.h"
+#include "../include/Car.h"
 #include <iostream>
 #include <ostream>
 
@@ -195,4 +195,77 @@ void InspectionAppointment::Save(std::ostream& output) const
         output << inspection_items[i].GetItemName() << '\n';
         output << static_cast<int> (inspection_items[i].GetStatus()) << '\n';
     }
+}
+
+bool InspectionAppointment::Load(std::istream& input, InspectionAppointment& appointment)
+{
+    std::uint32_t ID_registration;
+    std::string mark;
+    std::string model;
+    std::string gov_number;
+    std::string date_time;
+    input >> ID_registration;
+    if (!input)
+    {
+        return false;
+    }
+    input.ignore();
+    std::getline(input, mark);
+    std::getline(input, model);
+    std::getline(input, gov_number);
+    std::getline(input, date_time);
+    if (!input)
+    {
+        return false;
+    }
+    std::uint32_t stage_value;
+    std::uint32_t decision_value;
+    std::size_t item_count;
+    input >> stage_value;
+    input >> decision_value;
+    input >> item_count;
+    if (!input)
+    {
+        return false;
+    }
+    if (stage_value > 5 || decision_value > 2)
+    {
+        return false;
+    }else if (item_count != 5)
+    {
+        return false;
+    }
+    input.ignore();
+    std::vector<InspectionItem> loaded_items;
+    for (std::size_t i = 0; i < item_count; i++)
+    {
+        std::string item_name;
+        std::getline(input, item_name);
+        int status_value;
+        input >> status_value;
+        if (!input)
+        {
+            return false;
+        }else if (status_value < 0 || status_value > 2)
+        {
+            return false;
+        }
+        input.ignore();
+        InspectionItem item(item_name);
+        if (status_value == 1)
+        {
+            item.RecordResult(true);
+        }else if (status_value == 2)
+        {
+            item.RecordResult(false);
+        }
+        loaded_items.push_back(item);
+    }
+    Car car(mark, model, gov_number);
+    InspectionAppointment loaded_appointment(ID_registration, car, date_time);
+    loaded_appointment.appointment_stage = static_cast <AppointmentStatus> (stage_value);
+    loaded_appointment.inspection_decision = static_cast <InspectionDecision> (decision_value);
+    loaded_appointment.inspection_items = loaded_items;
+    appointment = loaded_appointment;
+    return true;
 }

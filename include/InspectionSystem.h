@@ -18,6 +18,8 @@ public:
     std::vector<std::uint32_t> FindAppointmentByGovNumber(const std::string& number_plate) const;
     void SortByDate();
     bool SaveToFile(const std::string&) const;
+    bool LoadFromFile(const std::string& path);
+    static bool CheckDateTime(const std::string& value);
 };
 
 
