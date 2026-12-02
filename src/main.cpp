@@ -198,12 +198,16 @@ int main()
                             }
                         case 4:
                             {
-                                if (appointment->IssueDocument() == true)
+                                if (appointment->GetStage() == AppointmentStatus::document_issued)
+                                {
+                                    appointment->PrintDocument();
+                                }
+                                else if (appointment->IssueDocument() == true)
                                 {
                                     appointment->PrintDocument();
                                 }else
                                 {
-                                    std::cout << "Cannot issue document. Complete the inspection first or check whether it was already issued."<<std::endl;
+                                    std::cout << "Cannot issue document. Complete the inspection first."<<std::endl;
                                 }
                                 break;
                             }
@@ -212,6 +216,9 @@ int main()
                                 if (appointment->CancelAppointment() == true)
                                 {
                                     std::cout << "Appointment cancelled" << std::endl;
+                                }else
+                                {
+                                    std::cout << "Cannot cancel appointment. Cancellation is only available before vehicle acceptance." << std::endl;
                                 }
                                 break;
                             }
